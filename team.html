@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b3d">
+  <title>رواد المستقبل | صُنّاع البحث</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{--team-ink:#f7f8ff;--team-muted:#cbd5f4;--team-cyan:#67e8f9;--team-violet:#c4a7ff;--team-pink:#ff9bd5;--team-gold:#ffe29a}
+    body.team-page{background:radial-gradient(ellipse at 12% 12%,rgba(85,115,255,.26),transparent 32%),radial-gradient(ellipse at 88% 28%,rgba(214,105,255,.20),transparent 30%),linear-gradient(135deg,#0b1533,#18254b 52%,#241b4a);color:var(--team-ink);overflow-x:hidden}
+    .team-page .site-nav,.team-page header{position:relative;z-index:5}
+    .team-wrap{width:min(1120px,92%);margin:auto}
+    .team-hero{min-height:490px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:55px 0 35px}
+    .team-kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid #8be9ff66;background:#74e8ff16;color:#aaf4ff;border-radius:999px;padding:9px 15px;font-size:.88rem;letter-spacing:1px}
+    .team-hero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.13;margin:22px 0 12px;background:linear-gradient(100deg,#fff 10%,#8beaff 48%,#d9b7ff 90%);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .team-hero .lead{color:#dce5ff;font-size:1.13rem;line-height:2;max-width:620px}
+    .team-tagline{color:#ffe4a9;font-weight:700;margin-top:18px}
+    .scene{height:350px;position:relative;display:grid;place-items:center;isolation:isolate}
+    .scene:before,.scene:after{content:"";position:absolute;border:1px solid #a7c9ff55;border-radius:50%;width:280px;height:280px;animation:orbit 18s linear infinite}
+    .scene:after{width:340px;height:220px;transform:rotate(-28deg);border-color:#edb8ff66;animation:orbit2 14s linear infinite}
+    .laptop{width:260px;position:relative;z-index:2;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 18px 28px #04091e99)}
+    .screen{height:165px;border:8px solid #c9d9ff;border-bottom-width:12px;border-radius:17px;background:linear-gradient(145deg,#152d65,#273d83);padding:15px;box-shadow:inset 0 0 25px #70dfff33}
+    .screen-glow{height:100%;border-radius:8px;background:linear-gradient(135deg,#5ce6ff33,#d89aff33);display:grid;place-items:center;position:relative;overflow:hidden}
+    .screen-glow:before{content:"";position:absolute;width:150px;height:150px;border:1px solid #9ef3ff88;border-radius:50%;animation:orbit 8s linear infinite}
+    .screen-title{font-weight:900;font-size:1.2rem;text-align:center;color:#fff;text-shadow:0 0 15px #7deaff}
+    .laptop-base{height:13px;width:290px;margin-right:-15px;background:linear-gradient(90deg,#7c91c6,#eef4ff,#7d8dbd);border-radius:2px 2px 15px 15px;clip-path:polygon(5% 0,95% 0,100% 75%,0 75%)}
+    .robot{position:absolute;z-index:3;bottom:18px;left:8%;width:112px;height:130px;animation:robotBob 3s ease-in-out infinite}
+    .robot-head{width:88px;height:72px;margin:auto;background:linear-gradient(145deg,#f4fbff,#b8d7ff);border:4px solid #91a9e8;border-radius:25px 25px 20px 20px;position:relative;box-shadow:0 0 28px #8ceaff77}
+    .robot-head:before{content:"";position:absolute;width:10px;height:17px;border-radius:8px;background:#6e83c7;top:-17px;left:35px}
+    .robot-head:after{content:"";position:absolute;width:22px;height:8px;border-radius:50%;border-top:3px solid #7185c5;bottom:10px;left:29px}
+    .eyes{display:flex;justify-content:center;gap:19px;padding-top:22px}
+    .eyes i{width:9px;height:12px;border-radius:50%;background:#354c9b;box-shadow:0 0 9px #67e8f9}
+    .robot-body{width:65px;height:47px;margin:5px auto;background:linear-gradient(145deg,#a8c5ff,#eaf7ff);border:3px solid #91a9e8;border-radius:16px;position:relative}
+    .robot-body:after{content:"✦";position:absolute;inset:10px;text-align:center;color:#6c6de0;font-size:19px}
+    .antenna{position:absolute;top:-17px;right:14px;width:8px;height:8px;border-radius:50%;background:#ff9bd5;box-shadow:0 0 12px #ff9bd5}
+    .spark{position:absolute;color:#ffe29a;font-size:24px;animation:twinkle 2s ease-in-out infinite}
+    .spark.s1{top:35px;right:16%}.spark.s2{bottom:48px;right:18%;animation-delay:.7s}.spark.s3{top:45px;left:15%;animation-delay:1.2s}
+    .section-heading{text-align:center;margin:30px 0 28px}
+    .section-heading .eyebrow{color:var(--team-cyan);font-size:.85rem;letter-spacing:2px;font-weight:800}
+    .section-heading h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:9px 0;background:linear-gradient(90deg,#fff,#b6d7ff,#e1bdff);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .section-heading p{color:var(--team-muted);margin:0}
+    .team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+    .member{position:relative;overflow:hidden;border:1px solid #b9caff40;border-radius:22px;padding:23px;background:linear-gradient(135deg,#ffffff15,#b7c9ff0b);backdrop-filter:blur(12px);box-shadow:0 14px 38px #050c2470;transition:transform .35s,border-color .35s,box-shadow .35s}
+    .member:hover{transform:translateY(-7px);border-color:#8beaffaa;box-shadow:0 18px 45px #55cfff22}
+    .member:before{content:"";position:absolute;inset:-1px auto auto -35px;width:120px;height:120px;background:#72eaff22;filter:blur(30px);border-radius:50%}
+    .member-top{display:flex;align-items:center;gap:14px;position:relative}
+    .member-number{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#5bdcf3,#9e83ff);color:#111b40;font-weight:900;font-size:1.05rem;box-shadow:0 5px 18px #6deaff44;flex:none}
+    .member h3{font-size:clamp(1.05rem,2.4vw,1.35rem);line-height:1.4;margin:0;color:#fff;direction:ltr;text-align:right;overflow-wrap:anywhere}
+    .member .role{color:#a9eaff;font-size:.9rem;margin:15px 0 8px;font-weight:800}
+    .member .praise{color:#e0e7ff;line-height:1.9;margin:0}.creator-chip{display:inline-block;margin:0 0 10px;padding:5px 11px;border:1px solid #ffe29a77;border-radius:999px;color:#ffe6a8;background:#ffe29a14;font-size:.78rem;font-weight:800}
+    .member .mini-line{height:3px;width:54px;border-radius:4px;background:linear-gradient(90deg,#67e8f9,#c4a7ff);margin-top:17px}
+    .teacher{margin:55px auto 42px;max-width:920px;border:1px solid #ffe29a88;border-radius:28px;padding:clamp(25px,5vw,45px);text-align:center;background:radial-gradient(circle at 50% 0%,#ffe29a25,transparent 55%),linear-gradient(135deg,#ffffff19,#b6a1ff12);box-shadow:0 20px 55px #05091f88;position:relative;overflow:hidden}
+    .teacher:before{content:"✦";position:absolute;top:16px;right:25px;color:#ffe29a;font-size:28px;animation:twinkle 2s infinite}
+    .teacher:after{content:"✧";position:absolute;bottom:18px;left:28px;color:#a8eaff;font-size:34px;animation:twinkle 2.5s infinite}
+    .teacher-badge{display:inline-block;border:1px solid #ffe29a88;color:#ffe7ad;background:#ffe29a18;padding:8px 15px;border-radius:999px;font-size:.82rem;letter-spacing:1px}
+    .teacher h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:18px 0 8px;color:#fff}
+    .teacher .name{font-size:clamp(1.3rem,3vw,1.8rem);direction:ltr;color:#ffe29a;font-weight:900;letter-spacing:.3px}
+    .teacher p{max-width:730px;margin:18px auto;color:#edf0ff;line-height:2.15;font-size:1.04rem}
+    .teacher .thanks{font-size:1.2rem;color:#ffe6a8;font-weight:900;margin-top:18px}
+    .closing{text-align:center;padding:20px 0 55px;color:#cbd8f8}
+    .closing strong{display:block;font-size:1.35rem;color:#a9eaff;margin-bottom:8px}
+    .back-link{display:inline-flex;margin-top:18px;padding:11px 19px;border-radius:999px;color:#101b3d;background:linear-gradient(90deg,#83edff,#d2b5ff);font-weight:900;text-decoration:none;box-shadow:0 8px 25px #7deaff33}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(1deg)}}
+    @keyframes robotBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    @keyframes orbit2{to{transform:rotate(-388deg)}}
+    @keyframes twinkle{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+
+    /* Farewell robot: waving and smiling on the team page */
+    .team-page .robot{left:9%;bottom:18px}
+    .team-page .robot:after{content:"";position:absolute;right:-18px;top:53px;width:35px;height:15px;border-bottom:4px solid #566eae;border-radius:0 0 28px 28px;transform:rotate(-5deg)}
+    .team-page .robot:before{content:"";position:absolute;right:-27px;top:5px;width:15px;height:57px;border-radius:12px;background:linear-gradient(#e9f8ff,#91b7ed);border:3px solid #91a9e8;transform-origin:bottom center;animation:farewellWave .65s ease-in-out infinite alternate}
+    .team-page .robot-head:after{width:27px;height:13px;border:0;border-bottom:4px solid #7185c5;border-radius:0 0 24px 24px;bottom:8px;left:26px}
+    .team-page .robot-head .eyes{gap:17px}
+    .team-page .robot-head .eyes i{animation:happyBlink 3.8s infinite}
+    @keyframes farewellWave{from{transform:rotate(-28deg)}to{transform:rotate(35deg)}}
+    @keyframes happyBlink{0%,40%,44%,100%{transform:scaleY(1)}42%{transform:scaleY(.12)}}
+
+    @media(max-width:760px){.team-hero{grid-template-columns:1fr;text-align:center;padding-top:35px}.team-hero .lead{margin:auto}.scene{height:300px}.team-grid{grid-template-columns:1fr}.robot{left:3%;transform:scale(.82)}}
+    @media(prefers-reduced-motion:reduce){.team-page *,.team-page *:before,.team-page *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body class="team-page">
+  <header class="site-header">
+    <nav class="site-nav team-wrap" aria-label="التنقل الرئيسي">
+      <a class="brand" href="index.html">قانون مور</a>
+      <div class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="processor.html">تطور المعالجات</a>
+        <a href="references.html">المراجع</a>
+        <a href="team.html" aria-current="page">فريق البحث</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="team-wrap">
+    <section class="team-hero">
+      <div>
+        <span class="team-kicker">✦ FUTURE PIONEERS · رواد المستقبل</span>
+        <h1>وراء كل فكرة عظيمة… فريق يصنع الفرق</h1>
+        <p class="lead">هذا البحث ليس مجرد صفحات من المعلومات؛ بل هو ثمرة تعاون، وبحث، ومحاولات، وأفكار اجتمعت لتقدم رحلة ممتعة في عالم قانون مور ومستقبل التكنولوجيا.</p>
+        <p class="team-tagline">خمسة عقول، هدف واحد، وشغف بالاكتشاف.</p>
+      </div>
+      <div class="scene" aria-label="رسم متحرك للابتكار">
+        <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+        <div class="laptop">
+          <div class="screen"><div class="screen-glow"><div class="screen-title">MOORE'S LAW<br><small>IDEAS INTO INNOVATION</small></div></div></div>
+          <div class="laptop-base"></div>
+        </div>
+        <div class="robot" aria-hidden="true">
+          <div class="robot-head"><span class="antenna"></span><div class="eyes"><i></i><i></i></div></div>
+          <div class="robot-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="members-title">
+      <div class="section-heading">
+        <div class="eyebrow">THE MINDS BEHIND THE WORK</div>
+        <h2 id="members-title">صُنّاع هذا البحث</h2>
+        <p>لكل عضو بصمته… ولكل محور حكاية تستحق أن تُروى.</p>
+      </div>
+      <div class="team-grid">
+        <article class="member">
+          <div class="member-top"><span class="member-number">01</span><h3>Mahmoud Farag</h3></div>
+          <div class="role">محور تطور المعالجات</div>
+          <p class="praise">نقدّر جهده في تتبّع رحلة تطور المعالجات، وعرض المراحل التي نقلت التكنولوجيا من بداياتها إلى عالم الحوسبة الحديثة.</p><div class="mini-line"></div>
+        </article>
+        <article class="member">
+          <div class="member-top"><span class="member-number">02</span><h3>Mahmoud Ahmed Mohamed Ramadan</h3></div>
+          <div class="role">محور التحديات الفيزيائية</div>
+          <p class="praise">نثمّن اهتمامه بكشف التحديات الفيزيائية التي تواجه تصغير المعالجات، وإسهامه في توضيح الجانب العلمي العميق للبحث.</p><div class="mini-line"></div>
+        </article>
+        <article class="member">
+          <div class="member-top"><span class="member-number">03</span><h3>Moamen Ibrahim Abdelrahman</h3></div>
+          <div class="role">محور نمو الطلب على الخدمات الرقمية</div>
+          <p class="praise">نقدّر جهده في توضيح كيف أصبح العالم يعتمد بصورة متزايدة على الخدمات الرقمية، وما يرافق ذلك من احتياجات تقنية متنامية.</p><div class="mini-line"></div>
+        </article>
+        <article class="member">
+          <div class="member-top"><span class="member-number">04</span><h3>Saleh Ashraf</h3></div>
+          <div class="role">محور مقارنة الخوادم · مصمم ومطوّر الموقع</div><div class="creator-chip">✦ صاحب فكرة الموقع وتصميمه وتنفيذه</div>
+          <p class="praise">نعتز بمساهمته في محور مقارنة الخوادم، كما نفخر بأنه تولّى تصميم هذا الموقع وبناء صفحاته وتنظيم محتواه وروابطه، ليحوّل البحث إلى تجربة رقمية متكاملة وسهلة الاستكشاف.</p><div class="mini-line"></div>
+        </article>
+        <article class="member">
+          <div class="member-top"><span class="member-number">05</span><h3>Youssef Tarek Moawad</h3></div>
+          <div class="role">محور دور المعالجات في تحسين كفاءة الطاقة</div>
+          <p class="praise">نثمّن جهده في استكشاف دور تطور المعالجات في ترشيد استهلاك الطاقة، وربط الابتكار التقني بأحد أهم تحديات المستقبل.</p><div class="mini-line"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="teacher" aria-labelledby="teacher-title">
+      <span class="teacher-badge">WITH DEEP APPRECIATION · تقدير وامتنان</span>
+      <h2 id="teacher-title">إلى مشرفتنا الفاضلة</h2>
+      <div class="name">Miss Maha Ghoneim</div>
+      <p>نتقدم إلى الأستاذة مها غنيم بخالص الشكر وعظيم التقدير على إشرافها ودعمها وتوجيهاتها القيّمة. شكرًا لحرصها على تشجيعنا، ولما قدمته لنا من وقت وجهد وملاحظات ساعدتنا على تنظيم أفكارنا وإخراج هذا العمل بصورة أفضل.</p>
+      <p>كان لتوجيهها أثر مهم في رحلتنا البحثية، ونعتز بأن تكون مشرفتنا في هذا العمل. نسأل الله أن يجزيها عنا خير الجزاء، وأن يبارك في علمها وجهدها.</p>
+      <div class="thanks">شكرًا لحضرتك… فبالعلم والتوجيه تُصنع البدايات المضيئة.</div>
+    </section>
+
+    <footer class="closing">
+      <strong>رواد المستقبل · FUTURE PIONEERS</strong>
+      <span>معًا نبحث، نتعلّم، ونرسم ملامح الغد.</span><br>
+      <a class="back-link" href="index.html">العودة إلى البحث الرئيسي ←</a>
+    </footer>
+  </main>
+  <script>
+    // Reveal cards gently as they enter the viewport.
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.animate([{opacity:0, transform:'translateY(18px)'},{opacity:1, transform:'translateY(0)'}],
+              {duration:650, easing:'cubic-bezier(.2,.7,.2,1)', fill:'both'});
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {threshold:.12});
+      document.querySelectorAll('.member,.teacher').forEach(el => observer.observe(el));
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
